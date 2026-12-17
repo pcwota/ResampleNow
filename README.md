@@ -1,5 +1,7 @@
 # リサンプルなう (ResampleNow)
 
+> **English:** ResampleNow is a free Windows app that captures the sound of a playing app (Spotify, YouTube, music players, etc.) and upsamples it in high quality to your DAC — up to PCM 1536kHz and DSD64–DSD1024, via WASAPI exclusive, ASIO, or native DSD. The app supports English (Other tab → Language). See the [English](#english) section below.
+
 **Spotify・YouTube・音楽プレーヤーなど、Windows で再生中のアプリの音を、高品質にアップサンプリング (疑似ハイレゾ化) して DAC へ出力する、無料のアプリです。**
 PCM 最大 1536kHz、DSD64〜DSD1024 (DSD 変換) に対応。WASAPI 排他モード・ASIO・ネイティブ DSD で、DAC に直接送ります。
 
@@ -74,6 +76,7 @@ DAC に内蔵された簡易なフィルタの代わりに、PC 側の長く高�
   - **Spotify**：Spotify連携 (Spotify Premium 限定) をすると、投稿に曲の URL・高画質のジャケット・複数のアーティスト名を入れられます
   - **YouTube**：再生しているブラウザのタブが表示されている (アクティブな) ときに、投稿に動画の URL と高画質のサムネイルを入れられます
   - **音楽プレーヤー**：Windows の再生情報に対応したプレーヤー (Windows の「メディア プレーヤー」、foobar2000、AIMP など) なら、曲名・アーティスト名・ジャケットを入れられます
+- **日本語 / 英語に対応**。「その他」タブの「Language」で切り替えられます。言語ファイルを置けば、ほかの言語にも対応できます (下の「言語ファイル」を見てください)
 - すべての項目に、カーソルを合わせると説明が出ます
 - タスクトレイに常駐できます (クリックでメニュー、ダブルクリックで設定画面)。Windows 起動時の自動起動にも対応しています
 
@@ -135,12 +138,25 @@ DAC に内蔵された簡易なフィルタの代わりに、PC 側の長く高�
 - 大きな音が出ることがあります。初めて使うときは、音量を下げてから起動してください。
 - 本アプリの使用による、機器やデータの損害について、作者は責任を負いません。自己責任でご利用ください。
 
+## 言語ファイル (ほかの言語を自分で作れます)
+
+画面の文字は、次の場所にある言語ファイル (JSON 形式のテキストファイル) から読み込んでいます。
+
+- `%LocalAppData%\ResampleNow\lang` (エクスプローラーのアドレス欄に入力すると開けます)
+- 日本語 `ja.json` と英語 `en.json` が入っています
+
+ほかの言語を作るには、`en.json` をコピーして言語コードの名前 (例: `fr.json`) に変え、中の `"_meta"` の `"name"` に言語名 (例: `Français`) を書いて、各行の右側の文字を翻訳します。
+`{0}` `{1}` などの記号と `\n` (改行) は、そのまま残してください。同じフォルダに置いて再起動すると、「Language」で選べるようになります。
+翻訳していない項目は英語 (英語にもなければ日本語) で表示されるので、途中までの翻訳でも使えます。
+
+`ja.json` と `en.json` は、アプリの更新で文字が変わったときに書き直されます。手を加えたいときは、別の名前でコピーしてから編集してください。
+
 ## 設定ファイルの場所
 
 設定は、次の場所に保存されます。アンインストールのときに、削除するかを選べます。
 
-- `%LocalAppData%\ResampleNow`
-- `%AppData%\ResampleNow`
+- `%LocalAppData%\ResampleNow` (オーディオ設定・言語ファイル・選んだ言語 など)
+- `%AppData%\ResampleNow` (X 投稿の設定 など)
 
 不具合が起きたときは、`%LocalAppData%\ResampleNow\error.log` に、エラーの記録が残ることがあります。
 
@@ -167,6 +183,27 @@ libsoxr は LGPL のため、本体とは別のファイル (`soxr.dll`) とし�
 
 ブリッジさん ([@pcwota](https://x.com/pcwota))
 
+## English
+
+**ResampleNow** captures the sound of a single app playing on Windows (Spotify, a browser, a music player, etc.), upsamples it with high-precision resamplers, and sends it straight to your DAC.
+
+- Output: PCM 44.1kHz–1536kHz, DSD64–DSD1024 (real-time PCM-to-DSD, native DSD or DoP)
+- Output modes: WASAPI shared / WASAPI exclusive / ASIO
+- Resamplers: r8brain, SoX Resampler (libsoxr), SSRC, or no filter (NOS); linear / minimum / intermediate / apodizing phase
+- HF restore, dither / noise shaping, headroom, live spectrum, filter response graphs, audio flow diagram
+- Post the song you are playing to X, with the output format and resampler settings
+- Requirements: Windows 11 (64-bit). No extra runtime needed.
+
+**Download:** get the latest version from [Releases](../../releases/latest).
+
+**Language:** switch to English under the "Other" tab → "Language".
+
+**Basic use:** choose the target app, output device, and output mode. For exclusive mode or ASIO, choose an inaudible escape device such as [VB-CABLE](https://vb-audio.com/Cable/). Then press "Start engine".
+
+**Language files:** `%LocalAppData%\ResampleNow\lang` — copy `en.json`, rename it to your language code (e.g. `fr.json`), translate it, and restart ResampleNow. Untranslated lines are shown in English.
+
+Since the app is not code-signed, Windows may show "Windows protected your PC" on first launch. Click "More info" → "Run anyway".
+
 ---
 
-**キーワード**: アップサンプリング / 疑似ハイレゾ / ハイレゾ化 / リサンプリング / DSD 変換 / PCM to DSD / ネイティブ DSD / DoP / WASAPI 排他モード / ASIO / ビットパーフェクト / USB DAC / Spotify 高音質 / YouTube 高音質 / Windows 高音質化 / upsampling / resampler / hi-res audio / DSD conversion / audiophile
+**キーワード**: アップサンプリング / 疑似ハイレゾ / ハイレゾ化 / リサンプリング / DSD 変換 / PCM to DSD / ネイティブ DSD / DoP / WASAPI 排他モード / ASIO / ビットパーフェクト / USB DAC / Spotify 高音質 / YouTube 高音質 / Windows 高音質化 / upsampling / upsampler for Windows / resampler / Spotify upsampling / hi-res audio / DSD conversion / ASIO DSD / free audio upsampler / audiophile
